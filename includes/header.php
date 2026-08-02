@@ -50,8 +50,19 @@
                 <li class="nav-item"><a class="nav-link" href="director.php">Director</a></li>
                 <li class="nav-item"><a class="nav-link" href="academics.php">Academics</a></li>
                 <li class="nav-item"><a class="nav-link" href="admissions.php">Admissions</a></li>
-                <li class="nav-item"><a class="nav-link" href="gallery.php">Gallery</a></li>
                 <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="updatesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Updates
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="updatesDropdown">
+                        <li><a class="dropdown-item" href="news.php">News</a></li>
+                        <li><a class="dropdown-item" href="gallery.php">Gallery</a></li>
+                        <li><a class="dropdown-item" href="jobs.php">Jobs Vacancy</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="admin/login.php">Admin</a></li>
+                    </ul>
+                </li>
                 <li class="nav-item ms-3">
                     <a class="btn btn-gold" href="eportal/">E-Portal</a>
                 </li>

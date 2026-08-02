@@ -1,4 +1,9 @@
-<?php include("includes/header.php"); ?>
+<?php
+require_once __DIR__ . '/includes/storage.php';
+$uploadedGalleryItems = sdma_gallery_items();
+
+include("includes/header.php");
+?>
 
 <!-- HERO BANNER -->
 <section class="gallery-hero d-flex align-items-center">
@@ -68,6 +73,33 @@
 
   </div>
 </section>
+
+
+<?php if ($uploadedGalleryItems): ?>
+<!-- ADMIN UPLOADS -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-down">
+      <h2 class="section-title">Latest Uploaded Moments</h2>
+      <p class="text-muted">Images posted from the admin dashboard.</p>
+    </div>
+
+    <div class="row g-4 gallery-grid">
+      <?php foreach ($uploadedGalleryItems as $item): ?>
+        <div class="col-md-4 col-sm-6" data-aos="zoom-in">
+          <a href="<?php echo htmlspecialchars($item['image']); ?>" data-lightbox="uploaded-gallery">
+            <img src="<?php echo htmlspecialchars($item['image']); ?>" class="img-fluid gallery-img" alt="<?php echo htmlspecialchars($item['title']); ?>">
+          </a>
+          <div class="mt-2">
+            <h6 class="mb-1"><?php echo htmlspecialchars($item['title']); ?></h6>
+            <p class="text-muted mb-0"><?php echo htmlspecialchars($item['caption'] ?? ''); ?></p>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
 
 
 <?php include("includes/footer.php"); ?>

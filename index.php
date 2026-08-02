@@ -1,4 +1,11 @@
-<?php include("includes/header.php"); ?>
+<?php
+require_once __DIR__ . '/includes/storage.php';
+$latestNews = array_slice(sdma_news_items(), 0, 3);
+$openJobs = array_values(array_filter(sdma_job_items(), static fn ($job) => ($job['status'] ?? 'open') === 'open'));
+$openJobs = array_slice($openJobs, 0, 3);
+
+include("includes/header.php");
+?>
 
 <!-- HERO SLIDER -->
 <section id="homeSlider">
@@ -122,16 +129,16 @@
         </div>
 
         <h5 class="director-name mt-4 mb-1">
-          Dr. Sarah Doe
+          Mr. Prince Doe Marks
         </h5>
         <p class="director-title">
-          School Director
+          School Proprietor
         </p>
       </div>
 
       <!-- Director Message -->
       <div class="col-md-7" data-aos="fade-left" data-aos-delay="200">
-        <h2 class="section-title mb-3">Director’s Message</h2>
+        <h2 class="section-title mb-3">Proprietor’s Message</h2>
 
         <p class="director-text">
           Since our establishment in 2018, Sarah Doe Memorial Academy has remained
@@ -505,6 +512,61 @@
         <a href="gallery.php" class="btn btn-gold mt-4">View Full Gallery</a>
 
     </div>
+</section>
+
+
+<!-- LATEST UPDATES -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-down">
+      <h2 class="section-title">Latest News & Vacancies</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="admission-card h-100">
+          <h3 class="h4 mb-4">School News</h3>
+          <?php if ($latestNews): ?>
+            <div class="d-grid gap-3">
+              <?php foreach ($latestNews as $item): ?>
+                <div class="border rounded-4 p-3 bg-white">
+                  <h5 class="mb-2"><?php echo htmlspecialchars($item['title']); ?></h5>
+                  <p class="mb-2 text-muted"><?php echo htmlspecialchars($item['summary'] ?? ''); ?></p>
+                  <small class="text-muted"><?php echo htmlspecialchars($item['created_at'] ?? ''); ?></small>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          <?php else: ?>
+            <p class="text-muted mb-0">No news posted yet.</p>
+          <?php endif; ?>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="admission-card h-100">
+          <h3 class="h4 mb-4">Job Vacancies</h3>
+          <?php if ($openJobs): ?>
+            <div class="d-grid gap-3">
+              <?php foreach ($openJobs as $item): ?>
+                <div class="border rounded-4 p-3 bg-white">
+                  <div class="d-flex justify-content-between gap-2 flex-wrap mb-2">
+                    <h5 class="mb-0"><?php echo htmlspecialchars($item['title']); ?></h5>
+                    <span class="badge bg-success"><?php echo htmlspecialchars(ucfirst($item['status'] ?? 'open')); ?></span>
+                  </div>
+                  <p class="mb-1"><strong>Department:</strong> <?php echo htmlspecialchars($item['department']); ?></p>
+                  <p class="mb-1"><strong>Location:</strong> <?php echo htmlspecialchars($item['location']); ?></p>
+                  <p class="mb-2"><strong>Deadline:</strong> <?php echo htmlspecialchars($item['deadline'] ?: 'To be announced'); ?></p>
+                  <p class="mb-0 text-muted"><?php echo htmlspecialchars($item['description'] ?? ''); ?></p>
+                </div>
+              <?php endforeach; ?>
+            </div>
+          <?php else: ?>
+            <p class="text-muted mb-0">No open vacancies at the moment.</p>
+          <?php endif; ?>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 
